@@ -22,15 +22,17 @@ export default function BottomNav() {
   };
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-30 bg-black/95 backdrop-blur-lg border-t border-neutral-900">
-      <div className="max-w-md mx-auto flex items-center justify-around px-2 pt-2 pb-3">
+    <nav className="fixed bottom-0 left-0 right-0 z-30 bg-black/95 backdrop-blur-lg border-t border-neutral-900 pb-safe">
+      <div className="w-full max-w-md mx-auto flex items-center justify-around px-2 pt-2 pb-1">
         {items.map((item) => {
           const active = isActive(item.path);
           return (
             <button
               key={item.path}
               onClick={() => navigate(item.path)}
-              className="flex flex-col items-center gap-1 px-3 py-1 transition-colors"
+              className="flex min-w-[44px] min-h-[44px] flex-col items-center justify-center gap-1 px-3 py-1 transition-colors"
+              aria-label={item.label}
+              aria-current={active ? 'page' : undefined}
             >
               <div className={active ? 'glow-accent-sm rounded-lg' : ''}>
                 <item.icon
@@ -48,7 +50,9 @@ export default function BottomNav() {
         {user && (
           <button
             onClick={() => navigate('/notificacoes')}
-            className="flex flex-col items-center gap-1 px-3 py-1 transition-colors relative"
+            className="relative flex min-w-[44px] min-h-[44px] flex-col items-center justify-center gap-1 px-3 py-1 transition-colors"
+            aria-label="Avisos"
+            aria-current={isActive('/notificacoes') ? 'page' : undefined}
           >
             <div className={isActive('/notificacoes') ? 'glow-accent-sm rounded-lg' : ''}>
               <Bell
