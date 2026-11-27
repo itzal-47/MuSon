@@ -186,7 +186,7 @@ export default function LoginScreen() {
           <button
             type="submit"
             disabled={loading || !email.trim() || !password || (mode === 'registar' && registosDesativados)}
-            className="w-full py-4 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-black font-bold flex items-center justify-center gap-2 transition-all glow-accent-sm"
+            className="sticky bottom-0 z-10 w-full py-4 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-black font-bold flex items-center justify-center gap-2 transition-all glow-accent-sm"
           >
             {loading ? 'A processar...' : mode === 'entrar' ? 'Entrar' : 'Registar'}
             {!loading && <ArrowRight size={18} />}

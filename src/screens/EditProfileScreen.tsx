@@ -181,7 +181,7 @@ export default function EditProfileScreen() {
           <button
             onClick={handleSave}
             disabled={loading}
-            className="w-full py-4 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-semibold flex items-center justify-center gap-2 transition-colors"
+            className="sticky bottom-0 z-10 w-full py-4 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-semibold flex items-center justify-center gap-2 transition-colors"
           >
             {loading ? 'A guardar...' : 'Guardar alterações'}
             {!loading && <Check size={18} />}

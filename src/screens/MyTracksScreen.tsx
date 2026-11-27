@@ -267,7 +267,7 @@ export default function MyTracksScreen() {
               <button
                 onClick={saveEdit}
                 disabled={saving}
-                className="w-full py-3.5 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 text-black font-bold transition-all"
+                className="sticky bottom-0 z-10 w-full py-3.5 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 text-black font-bold transition-all"
               >
                 {saving ? 'A guardar...' : 'Guardar alterações'}
               </button>

@@ -322,7 +322,7 @@ export default function UploadScreen() {
         <button
           onClick={handleSubmit}
           disabled={loading || !audioFile || !titulo.trim() || !genero}
-          className="w-full py-4 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-black font-bold flex items-center justify-center gap-2 transition-all glow-accent-sm"
+          className="sticky bottom-0 z-10 w-full py-4 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-black font-bold flex items-center justify-center gap-2 transition-all glow-accent-sm"
         >
           {loading ? 'A publicar...' : 'Publicar faixa'}
           {!loading && <Music size={18} />}

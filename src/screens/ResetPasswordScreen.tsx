@@ -198,7 +198,7 @@ export default function ResetPasswordScreen() {
           <button
             type="submit"
             disabled={loading || digits.join('').length !== 6 || !newPassword || !confirmPassword}
-            className="w-full py-4 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-black font-bold transition-all glow-accent-sm"
+            className="sticky bottom-0 z-10 w-full py-4 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-black font-bold transition-all glow-accent-sm"
           >
             {loading ? 'A redefinir...' : 'Redefinir senha'}
           </button>

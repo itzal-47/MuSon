@@ -71,7 +71,7 @@ export default function ForgotPasswordScreen() {
           <button
             type="submit"
             disabled={loading || !email.trim()}
-            className="w-full py-4 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-black font-bold flex items-center justify-center gap-2 transition-all glow-accent-sm"
+            className="sticky bottom-0 z-10 w-full py-4 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-black font-bold flex items-center justify-center gap-2 transition-all glow-accent-sm"
           >
             {loading ? 'A enviar...' : 'Enviar código'}
             {!loading && <ArrowRight size={18} />}
