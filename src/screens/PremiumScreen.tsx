@@ -55,7 +55,7 @@ export default function PremiumScreen() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-black flex flex-col items-center justify-center px-6 text-center">
+      <div className="screen-height bg-black flex flex-col items-center justify-center px-6 text-center">
         <Crown size={32} className="text-amber-500 mb-3" />
         <p className="text-white font-medium mb-1">Inicia sessão para veres o Premium</p>
       </div>
@@ -63,8 +63,8 @@ export default function PremiumScreen() {
   }
 
   return (
-    <div className="min-h-screen bg-black pb-32">
-      <header className="px-6 pt-14 pb-6">
+    <div className="screen-height bg-black pb-40">
+      <header className="px-6 top-safe pb-6">
         <div className="flex items-center gap-3 mb-6">
           <button onClick={() => navigate(-1)} className="text-neutral-400 hover:text-white transition-colors">
             <ChevronLeft size={24} />

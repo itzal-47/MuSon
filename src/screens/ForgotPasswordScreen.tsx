@@ -26,7 +26,7 @@ export default function ForgotPasswordScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-black flex flex-col px-6 pt-16 pb-8">
+    <div className="screen-height bg-black flex flex-col px-6 pt-[max(4rem,env(safe-area-inset-top))] pb-8 overflow-y-auto">
       <button
         onClick={() => navigate('/login')}
         className="flex items-center text-neutral-400 hover:text-white transition-colors mb-8"
@@ -71,7 +71,7 @@ export default function ForgotPasswordScreen() {
           <button
             type="submit"
             disabled={loading || !email.trim()}
-            className="w-full py-4 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-black font-bold flex items-center justify-center gap-2 transition-all glow-accent-sm"
+            className="sticky bottom-0 z-10 w-full py-4 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-black font-bold flex items-center justify-center gap-2 transition-all glow-accent-sm"
           >
             {loading ? 'A enviar...' : 'Enviar código'}
             {!loading && <ArrowRight size={18} />}

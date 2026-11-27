@@ -117,7 +117,7 @@ function SuspendedGate({ children }: { children: React.ReactNode }) {
 
 function AppRoutes() {
   return (
-    <div className="min-h-screen bg-black">
+    <div className="screen-height bg-black">
       <GlobalBanner />
       <Suspense fallback={<SplashScreen />}>
         <Routes>

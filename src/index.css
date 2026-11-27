@@ -30,6 +30,20 @@ input, select, textarea, button {
   font-family: inherit;
 }
 
+input, select, textarea {
+  font-size: 16px;
+}
+
+button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.screen-height {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
 select option {
   background: #171717;
   color: #fff;
@@ -48,6 +62,7 @@ button, a {
 @supports (padding: max(0px)) {
   .pt-safe { padding-top: env(safe-area-inset-top); }
   .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+  .top-safe { padding-top: max(3.5rem, env(safe-area-inset-top)); }
 }
 
 /* Accent gradient utility */

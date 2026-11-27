@@ -33,7 +33,7 @@ export default function AdminShell({ active, children }: { active: AdminTab; chi
 
   if (checking) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="screen-height bg-black flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -41,7 +41,7 @@ export default function AdminShell({ active, children }: { active: AdminTab; chi
 
   if (!user || !isAdmin) {
     return (
-      <div className="min-h-screen bg-black flex flex-col items-center justify-center px-6 text-center">
+      <div className="screen-height bg-black flex flex-col items-center justify-center px-6 text-center">
         <Shield size={32} className="text-neutral-700 mb-3" />
         <p className="text-white font-medium mb-1">Acesso restrito</p>
         <p className="text-neutral-500 text-sm">Este painel é apenas para administradores.</p>
@@ -50,7 +50,7 @@ export default function AdminShell({ active, children }: { active: AdminTab; chi
   }
 
   return (
-    <div className="min-h-screen bg-black relative overflow-hidden pb-28">
+    <div className="screen-height bg-black relative overflow-hidden pb-28">
       {/* Fundo holográfico — glows multi-cor, discretos e a mexer devagar */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         <div className="absolute -top-32 -left-24 w-96 h-96 rounded-full bg-cyan-500/20 blur-[100px] animate-admin-drift-1" />
@@ -79,7 +79,7 @@ export default function AdminShell({ active, children }: { active: AdminTab; chi
       </div>
 
       {/* Header */}
-      <header className="relative z-10 px-6 pt-14 pb-4">
+      <header className="relative z-10 px-6 top-safe pb-4">
         <div className="flex items-center gap-3 mb-1">
           <button onClick={() => navigate('/perfil')} className="text-neutral-400 hover:text-white transition-colors">
             <ArrowLeft size={22} />

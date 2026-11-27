@@ -208,7 +208,7 @@ export default function AdminModerationScreen() {
                 <div key={req.id} className="admin-glass p-4">
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-10 h-10 rounded-full bg-neutral-800 overflow-hidden shrink-0 flex items-center justify-center">
-                      {req.profile_avatar_url ? <img src={req.profile_avatar_url} alt="" className="w-full h-full object-cover" /> : <Music size={16} className="text-neutral-600" />}
+                      {req.profile_avatar_url ? <img loading="lazy" decoding="async" src={req.profile_avatar_url} alt="" className="w-full h-full object-cover" /> : <Music size={16} className="text-neutral-600" />}
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="text-white font-medium text-sm truncate">{req.profile_display_name || req.profile_username}</p>

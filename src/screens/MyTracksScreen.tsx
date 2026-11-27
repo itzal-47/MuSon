@@ -105,15 +105,15 @@ export default function MyTracksScreen() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="screen-height bg-black flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-amber-600 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-black pb-32">
-      <header className="px-6 pt-14 pb-6 flex items-center justify-between">
+    <div className="screen-height bg-black pb-40">
+      <header className="px-6 top-safe pb-6 flex items-center justify-between">
         <div className="flex items-center gap-4">
           <button onClick={() => navigate(-1)} className="text-neutral-400 hover:text-white transition-colors">
             <ArrowLeft size={22} />
@@ -149,7 +149,7 @@ export default function MyTracksScreen() {
               <div key={track.id} className="relative flex items-center gap-3 p-3 rounded-xl bg-neutral-900 border border-neutral-800">
                 <div className="w-12 h-12 rounded-lg bg-neutral-800 overflow-hidden shrink-0">
                   {track.capa_url ? (
-                    <img src={track.capa_url} alt="" className="w-full h-full object-cover" />
+                    <img loading="lazy" decoding="async" src={track.capa_url} alt="" className="w-full h-full object-cover" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
                       <Music size={18} className="text-neutral-600" />
@@ -213,7 +213,7 @@ export default function MyTracksScreen() {
       {/* Edit modal */}
       {editing && (
         <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/80 backdrop-blur-sm" onClick={() => setEditing(null)}>
-          <div className="w-full max-w-md bg-neutral-900 border border-neutral-800 rounded-t-3xl p-6 animate-slide-up" onClick={(e) => e.stopPropagation()}>
+          <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-neutral-900 border border-neutral-800 rounded-t-3xl p-6 pb-safe animate-slide-up" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-lg font-bold text-white">Editar faixa</h2>
               <button onClick={() => setEditing(null)} className="text-neutral-400 hover:text-white">
@@ -267,7 +267,7 @@ export default function MyTracksScreen() {
               <button
                 onClick={saveEdit}
                 disabled={saving}
-                className="w-full py-3.5 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 text-black font-bold transition-all"
+                className="sticky bottom-0 z-10 w-full py-3.5 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 text-black font-bold transition-all"
               >
                 {saving ? 'A guardar...' : 'Guardar alterações'}
               </button>

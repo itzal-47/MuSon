@@ -15,8 +15,8 @@ export default function AboutScreen() {
 
   if (view === 'termos') {
     return (
-      <div className="min-h-screen bg-black pb-32">
-        <header className="px-6 pt-14 pb-6 flex items-center gap-4">
+      <div className="screen-height bg-black pb-40">
+        <header className="px-6 top-safe pb-6 flex items-center gap-4">
           <button onClick={() => setView('menu')} className="text-neutral-400 hover:text-white transition-colors">
             <ArrowLeft size={22} />
           </button>
@@ -43,8 +43,8 @@ export default function AboutScreen() {
 
   if (view === 'privacidade') {
     return (
-      <div className="min-h-screen bg-black pb-32">
-        <header className="px-6 pt-14 pb-6 flex items-center gap-4">
+      <div className="screen-height bg-black pb-40">
+        <header className="px-6 top-safe pb-6 flex items-center gap-4">
           <button onClick={() => setView('menu')} className="text-neutral-400 hover:text-white transition-colors">
             <ArrowLeft size={22} />
           </button>
@@ -74,8 +74,8 @@ export default function AboutScreen() {
   }
 
   return (
-    <div className="min-h-screen bg-black pb-32">
-      <header className="px-6 pt-14 pb-6 flex items-center gap-4">
+    <div className="screen-height bg-black pb-40">
+      <header className="px-6 top-safe pb-6 flex items-center gap-4">
         <button onClick={() => navigate(-1)} className="text-neutral-400 hover:text-white transition-colors">
           <ArrowLeft size={22} />
         </button>
@@ -166,8 +166,8 @@ function ContactSupportView({ onBack }: { onBack: () => void }) {
   };
 
   return (
-    <div className="min-h-screen bg-black pb-32">
-      <header className="px-6 pt-14 pb-6 flex items-center gap-4">
+    <div className="screen-height bg-black pb-40">
+      <header className="px-6 top-safe pb-6 flex items-center gap-4">
         <button onClick={onBack} className="text-neutral-400 hover:text-white transition-colors">
           <ArrowLeft size={22} />
         </button>

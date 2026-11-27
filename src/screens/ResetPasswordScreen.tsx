@@ -99,7 +99,7 @@ export default function ResetPasswordScreen() {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-black flex flex-col items-center justify-center px-6">
+      <div className="screen-height bg-black flex flex-col items-center justify-center px-6">
         <div className="w-20 h-20 rounded-full accent-gradient flex items-center justify-center mb-4 glow-accent">
           <Check size={40} className="text-black" />
         </div>
@@ -110,7 +110,7 @@ export default function ResetPasswordScreen() {
   }
 
   return (
-    <div className="min-h-screen bg-black flex flex-col px-6 pt-16 pb-8">
+    <div className="screen-height bg-black flex flex-col px-6 pt-[max(4rem,env(safe-area-inset-top))] pb-8 overflow-y-auto">
       <button
         onClick={() => navigate('/recuperar-senha')}
         className="flex items-center text-neutral-400 hover:text-white transition-colors mb-8"
@@ -198,7 +198,7 @@ export default function ResetPasswordScreen() {
           <button
             type="submit"
             disabled={loading || digits.join('').length !== 6 || !newPassword || !confirmPassword}
-            className="w-full py-4 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-black font-bold transition-all glow-accent-sm"
+            className="sticky bottom-0 z-10 w-full py-4 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-black font-bold transition-all glow-accent-sm"
           >
             {loading ? 'A redefinir...' : 'Redefinir senha'}
           </button>

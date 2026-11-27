@@ -84,7 +84,7 @@ export default function VerifyCodeScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-black flex flex-col px-6 pt-16 pb-8">
+    <div className="screen-height bg-black flex flex-col px-6 pt-[max(4rem,env(safe-area-inset-top))] pb-8 overflow-y-auto">
       <button
         onClick={() => navigate('/login')}
         className="flex items-center text-neutral-400 hover:text-white transition-colors mb-8"
@@ -141,7 +141,7 @@ export default function VerifyCodeScreen() {
           <button
             type="submit"
             disabled={loading || digits.join('').length !== 6}
-            className="w-full py-4 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-black font-bold transition-all glow-accent-sm"
+            className="sticky bottom-0 z-10 w-full py-4 rounded-xl accent-gradient hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed text-black font-bold transition-all glow-accent-sm"
           >
             {loading ? 'A verificar...' : 'Confirmar código'}
           </button>

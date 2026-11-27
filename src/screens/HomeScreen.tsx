@@ -50,8 +50,8 @@ export default function HomeScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-black pb-32">
-      <header className="px-6 pt-14 pb-6">
+    <div className="screen-height bg-black pb-40">
+      <header className="px-6 top-safe pb-6">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-neutral-500 text-sm">Bem-vindo</p>
@@ -149,8 +149,8 @@ export default function HomeScreen() {
               <EmptySection message="As faixas mais recentes vão aparecer aqui." />
             ) : (
               <div className="flex gap-3 overflow-x-auto no-scrollbar px-6 pb-2">
-                {recent.map((track) => (
-                  <TrackCard key={track.id} track={track} queue={recent} variant="card" />
+                {recent.map((track, index) => (
+                  <TrackCard key={track.id} track={track} queue={recent} variant="card" imageLoading={index === 0 ? 'eager' : 'lazy'} />
                 ))}
               </div>
             )}
@@ -176,8 +176,8 @@ export default function HomeScreen() {
               <EmptySection message="As faixas mais tocadas vão aparecer aqui." />
             ) : (
               <div className="flex gap-3 overflow-x-auto no-scrollbar px-6 pb-2">
-                {trending.map((track) => (
-                  <TrackCard key={track.id} track={track} queue={trending} variant="card" />
+                {trending.map((track, index) => (
+                  <TrackCard key={track.id} track={track} queue={trending} variant="card" imageLoading={index === 0 ? 'eager' : 'lazy'} />
                 ))}
               </div>
             )}

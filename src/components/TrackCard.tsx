@@ -12,9 +12,10 @@ interface Props {
   track: TrackWithArtist;
   queue?: TrackWithArtist[];
   variant?: 'list' | 'card';
+  imageLoading?: 'eager' | 'lazy';
 }
 
-export default function TrackCard({ track, queue, variant = 'list' }: Props) {
+export default function TrackCard({ track, queue, variant = 'list', imageLoading = 'lazy' }: Props) {
   const { currentTrack, isPlaying, playTrack, togglePlay } = usePlayer();
   const { user } = useAuth();
   const { requireLogin } = useLoginModal();
@@ -64,7 +65,7 @@ export default function TrackCard({ track, queue, variant = 'list' }: Props) {
         >
           <div className={`relative w-40 h-40 rounded-2xl overflow-hidden bg-neutral-900 border ${isCurrent ? 'border-amber-600 glow-accent-sm' : 'border-neutral-800'}`}>
             {track.capa_url ? (
-              <img src={track.capa_url} alt="" className="w-full h-full object-cover" />
+              <img loading={imageLoading} decoding="async" src={track.capa_url} alt="" className="w-full h-full object-cover" />
             ) : (
               <div className="w-full h-full flex items-center justify-center">
                 <Music size={32} className="text-neutral-700" />
@@ -107,7 +108,7 @@ export default function TrackCard({ track, queue, variant = 'list' }: Props) {
       >
         <button onClick={handlePlay} className="relative w-12 h-12 rounded-lg bg-neutral-800 overflow-hidden shrink-0 group">
           {track.capa_url ? (
-            <img src={track.capa_url} alt="" className="w-full h-full object-cover" />
+            <img loading={imageLoading} decoding="async" src={track.capa_url} alt="" className="w-full h-full object-cover" />
           ) : (
             <div className="w-full h-full flex items-center justify-center">
               <Music size={18} className="text-neutral-600" />

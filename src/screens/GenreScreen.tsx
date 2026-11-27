@@ -25,7 +25,7 @@ export default function GenreScreen() {
   }, [decodedGenero]);
 
   return (
-    <div className="min-h-screen bg-black pb-32">
+    <div className="screen-height bg-black pb-40">
       {/* Header with gradient */}
       <div className={`relative h-40 bg-gradient-to-br ${gradient}`}>
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/80" />

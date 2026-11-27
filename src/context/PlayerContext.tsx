@@ -433,6 +433,56 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     };
   }, [next, repeat, currentTrack]);
 
+  // Mantém os controlos do sistema ligados aos mesmos comandos do leitor.
+  useEffect(() => {
+    if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
+    const session = navigator.mediaSession;
+    if (!currentTrack) {
+      session.metadata = null;
+      session.playbackState = 'none';
+      return;
+    }
+
+    session.metadata = new MediaMetadata({
+      title: currentTrack.titulo,
+      artist: currentTrack.artist_name || 'Artista',
+      album: 'MuSon',
+      artwork: currentTrack.capa_url
+        ? [{ src: currentTrack.capa_url, sizes: '512x512', type: 'image/*' }]
+        : [],
+    });
+    session.playbackState = isPlaying ? 'playing' : 'paused';
+
+    const handlers: Array<[MediaSessionAction, MediaSessionActionHandler]> = [
+      ['play', () => { if (!isPlaying) togglePlay(); }],
+      ['pause', () => { if (isPlaying) togglePlay(); }],
+      ['nexttrack', next],
+      ['previoustrack', prev],
+      ['seekto', (details) => {
+        if (details.seekTime !== undefined) seek(details.seekTime);
+      }],
+    ];
+    for (const [action, handler] of handlers) {
+      try { session.setActionHandler(action, handler); } catch { /* Ação não suportada pelo navegador. */ }
+    }
+
+    return () => {
+      for (const [action] of handlers) {
+        try { session.setActionHandler(action, null); } catch { /* Ação não suportada pelo navegador. */ }
+      }
+    };
+  }, [currentTrack, isPlaying, togglePlay, next, prev, seek]);
+
+  useEffect(() => {
+    if (!('mediaSession' in navigator) || !currentTrack || duration <= 0) return;
+    const session = navigator.mediaSession;
+    if ('setPositionState' in session) {
+      try {
+        session.setPositionState({ duration, playbackRate: 1, position: Math.min(currentTime, duration) });
+      } catch { /* Alguns navegadores rejeitam estados de posição transitórios. */ }
+    }
+  }, [currentTrack, currentTime, duration]);
+
   return (
     <PlayerContext.Provider
       value={{

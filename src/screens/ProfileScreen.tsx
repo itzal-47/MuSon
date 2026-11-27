@@ -20,7 +20,7 @@ export default function ProfileScreen() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-black pb-32 flex flex-col items-center justify-center px-6">
+      <div className="screen-height bg-black pb-40 flex flex-col items-center justify-center px-6">
         <div className="w-16 h-16 rounded-2xl accent-gradient flex items-center justify-center mb-4 glow-accent-sm">
           <Music size={28} className="text-black" />
         </div>
@@ -43,8 +43,8 @@ export default function ProfileScreen() {
   const canUpload = isArtist || isProducer;
 
   return (
-    <div className="min-h-screen bg-black pb-32">
-      <header className="px-6 pt-14 pb-6">
+    <div className="screen-height bg-black pb-40">
+      <header className="px-6 top-safe pb-6">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl font-bold text-white">Perfil</h1>
           <button
@@ -58,7 +58,7 @@ export default function ProfileScreen() {
         <div className="flex items-center gap-4">
           <div className="w-20 h-20 rounded-full bg-neutral-800 border-2 border-neutral-700 overflow-hidden ring-2 ring-amber-600/20">
             {profile?.avatar_url ? (
-              <img src={profile.avatar_url} alt="" className="w-full h-full object-cover" />
+              <img decoding="async" src={profile.avatar_url} alt="" className="w-full h-full object-cover" />
             ) : (
               <div className="w-full h-full flex items-center justify-center">
                 <Music size={28} className="text-neutral-600" />

@@ -40,7 +40,7 @@ export default function ProducerProfileScreen() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="screen-height bg-black flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-amber-600 border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -48,7 +48,7 @@ export default function ProducerProfileScreen() {
 
   if (!profile) {
     return (
-      <div className="min-h-screen bg-black flex flex-col items-center justify-center px-6">
+      <div className="screen-height bg-black flex flex-col items-center justify-center px-6">
         <p className="text-neutral-400 mb-4">Produtor não encontrado.</p>
         <button onClick={() => navigate(-1)} className="text-amber-500">Voltar</button>
       </div>
@@ -66,10 +66,10 @@ export default function ProducerProfileScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-black pb-32">
+    <div className="screen-height bg-black pb-40">
       <div className="relative h-48 bg-gradient-to-br from-amber-600/20 via-neutral-900 to-black">
         {producerData?.capa_url && (
-          <img src={producerData.capa_url} alt="" className="w-full h-full object-cover" />
+          <img decoding="async" src={producerData.capa_url} alt="" className="w-full h-full object-cover" />
         )}
         <button
           onClick={() => navigate(-1)}
@@ -82,7 +82,7 @@ export default function ProducerProfileScreen() {
       <div className="px-6 -mt-12 relative">
         <div className="w-24 h-24 rounded-full bg-neutral-800 border-4 border-black overflow-hidden mb-4 ring-2 ring-amber-600/20">
           {profile.avatar_url ? (
-            <img src={profile.avatar_url} alt={profile.display_name || ''} className="w-full h-full object-cover" />
+            <img decoding="async" src={profile.avatar_url} alt={profile.display_name || ''} className="w-full h-full object-cover" />
           ) : (
             <div className="w-full h-full flex items-center justify-center">
               <Music size={32} className="text-neutral-600" />

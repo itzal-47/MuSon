@@ -134,7 +134,7 @@ export default function PlaylistScreen() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="screen-height bg-black flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-amber-600 border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -142,7 +142,7 @@ export default function PlaylistScreen() {
 
   if (!playlist) {
     return (
-      <div className="min-h-screen bg-black pb-32 flex flex-col items-center justify-center px-6">
+      <div className="screen-height bg-black pb-40 flex flex-col items-center justify-center px-6">
         <ListMusic size={40} className="text-neutral-700 mb-4" />
         <p className="text-white font-medium mb-1">Playlist não encontrada</p>
         <p className="text-neutral-500 text-sm">Pode ter sido eliminada ou é privada.</p>
@@ -151,8 +151,8 @@ export default function PlaylistScreen() {
   }
 
   return (
-    <div className="min-h-screen bg-black pb-32">
-      <header className="px-6 pt-14 pb-6">
+    <div className="screen-height bg-black pb-40">
+      <header className="px-6 top-safe pb-6">
         <div className="flex items-center justify-between mb-6">
           <button onClick={() => navigate(-1)} className="text-neutral-400 hover:text-white transition-colors">
             <ChevronLeft size={24} />
@@ -218,7 +218,7 @@ export default function PlaylistScreen() {
 
         <div className="w-32 h-32 rounded-2xl bg-neutral-900 border border-neutral-800 flex items-center justify-center mb-4 overflow-hidden">
           {playlist.capa_url ? (
-            <img src={playlist.capa_url} alt="" className="w-full h-full object-cover" />
+            <img decoding="async" src={playlist.capa_url} alt="" className="w-full h-full object-cover" />
           ) : (
             <ListMusic size={40} className="text-neutral-700" />
           )}
@@ -293,7 +293,7 @@ export default function PlaylistScreen() {
 
       {showCollabModal && (
         <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm">
-          <div className="w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl bg-neutral-950 border border-neutral-800 p-5">
+          <div className="w-full sm:max-w-sm max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-neutral-950 border border-neutral-800 p-5 pb-safe">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-bold text-white">Colaboradores</h2>
               <button onClick={() => setShowCollabModal(false)} className="text-neutral-500 hover:text-white">
@@ -324,7 +324,7 @@ export default function PlaylistScreen() {
                 collaborators.map((c) => (
                   <div key={c.user_id} className="flex items-center gap-3 p-2 rounded-xl hover:bg-neutral-900">
                     <div className="w-8 h-8 rounded-full bg-neutral-800 overflow-hidden shrink-0">
-                      {c.avatar_url && <img src={c.avatar_url} alt="" className="w-full h-full object-cover" />}
+                      {c.avatar_url && <img loading="lazy" decoding="async" src={c.avatar_url} alt="" className="w-full h-full object-cover" />}
                     </div>
                     <span className="flex-1 text-sm text-white truncate">{c.display_name || c.username}</span>
                     <button onClick={() => handleRemoveCollaborator(c.user_id)} className="text-neutral-500 hover:text-red-400">

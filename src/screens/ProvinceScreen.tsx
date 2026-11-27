@@ -55,7 +55,7 @@ export default function ProvinceScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-black pb-32">
+    <div className="screen-height bg-black pb-40">
       {/* Header */}
       <div className="relative h-40 bg-gradient-to-br from-amber-600/30 via-neutral-900 to-black">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/80" />
@@ -139,7 +139,7 @@ function ProfileRow({ profile, onClick }: { profile: ProfileResult; onClick: () 
     >
       <div className="w-12 h-12 rounded-full bg-neutral-800 overflow-hidden shrink-0 ring-2 ring-neutral-700">
         {profile.avatar_url ? (
-          <img src={profile.avatar_url} alt="" className="w-full h-full object-cover" />
+          <img decoding="async" src={profile.avatar_url} alt="" className="w-full h-full object-cover" />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
             <Music size={18} className="text-neutral-600" />

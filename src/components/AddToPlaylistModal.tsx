@@ -67,7 +67,7 @@ export default function AddToPlaylistModal({ trackId, onClose }: Props) {
 
   return (
     <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm">
-      <div className="w-full sm:max-w-sm max-h-[80vh] rounded-t-3xl sm:rounded-3xl bg-neutral-950 border border-neutral-800 flex flex-col">
+      <div className="w-full sm:max-w-sm max-h-[90dvh] rounded-t-3xl sm:rounded-3xl bg-neutral-950 border border-neutral-800 flex flex-col pb-safe">
         <div className="flex items-center justify-between p-5 border-b border-neutral-900">
           <h2 className="text-lg font-bold text-white flex items-center gap-2">
             <ListMusic size={18} className="text-amber-500" />
@@ -118,7 +118,7 @@ export default function AddToPlaylistModal({ trackId, onClose }: Props) {
               >
                 <div className="w-10 h-10 rounded-lg bg-neutral-800 flex items-center justify-center overflow-hidden shrink-0">
                   {p.capa_url ? (
-                    <img src={p.capa_url} alt="" className="w-full h-full object-cover" />
+                    <img loading="lazy" decoding="async" src={p.capa_url} alt="" className="w-full h-full object-cover" />
                   ) : (
                     <ListMusic size={16} className="text-neutral-600" />
                   )}
