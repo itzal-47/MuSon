@@ -7,7 +7,7 @@ export default function MaintenanceScreen() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-black flex flex-col items-center justify-center px-6 text-center">
+    <div className="screen-height bg-black flex flex-col items-center justify-center px-6 text-center">
       <div className="w-16 h-16 rounded-2xl bg-amber-600/10 border border-amber-600/30 flex items-center justify-center mb-5">
         <Wrench size={28} className="text-amber-500" />
       </div>

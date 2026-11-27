@@ -70,7 +70,7 @@ export default function LoginScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-black flex flex-col px-6 pt-16 pb-8">
+    <div className="screen-height bg-black flex flex-col px-6 pt-[max(4rem,env(safe-area-inset-top))] pb-8 overflow-y-auto">
       <div className="flex flex-col items-center mb-10">
         <div className="w-20 h-20 rounded-3xl accent-gradient flex items-center justify-center mb-4 glow-accent">
           <Music size={40} className="text-black" />

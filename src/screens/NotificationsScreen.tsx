@@ -49,7 +49,7 @@ export default function NotificationsScreen() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-black pb-32 flex flex-col items-center justify-center px-6">
+      <div className="screen-height bg-black pb-40 flex flex-col items-center justify-center px-6">
         <div className="w-16 h-16 rounded-2xl accent-gradient flex items-center justify-center mb-4 glow-accent-sm">
           <Bell size={28} className="text-black" />
         </div>
@@ -95,8 +95,8 @@ export default function NotificationsScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-black pb-32">
-      <header className="px-6 pt-14 pb-6">
+    <div className="screen-height bg-black pb-40">
+      <header className="px-6 top-safe pb-6">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
             <button
@@ -198,7 +198,7 @@ function NotificationRow({
     >
       <div className="w-10 h-10 rounded-full bg-neutral-800 flex items-center justify-center shrink-0">
         {sender?.avatar_url ? (
-          <img src={sender.avatar_url} alt="" className="w-full h-full rounded-full object-cover" />
+          <img loading="lazy" decoding="async" src={sender.avatar_url} alt="" className="w-full h-full rounded-full object-cover" />
         ) : (
           <div className={isAdminTipo ? 'text-cyan-400' : 'text-amber-500'}>{icon}</div>
         )}

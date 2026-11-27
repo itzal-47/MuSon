@@ -7,7 +7,7 @@ export default function SuspendedScreen() {
   const { profile } = useAuth();
 
   return (
-    <div className="min-h-screen bg-black flex flex-col items-center justify-center px-6 text-center">
+    <div className="screen-height bg-black flex flex-col items-center justify-center px-6 text-center">
       <div className="w-16 h-16 rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center mb-5">
         <ShieldOff size={28} className="text-red-400" />
       </div>

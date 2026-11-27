@@ -121,7 +121,7 @@ export default function AdminUsersScreen() {
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-10 h-10 rounded-full bg-neutral-800 overflow-hidden shrink-0 flex items-center justify-center">
                       {u.avatar_url ? (
-                        <img src={u.avatar_url} alt="" className="w-full h-full object-cover" />
+                        <img loading="lazy" decoding="async" src={u.avatar_url} alt="" className="w-full h-full object-cover" />
                       ) : (
                         <Music size={16} className="text-neutral-600" />
                       )}
@@ -190,7 +190,7 @@ export default function AdminUsersScreen() {
       {/* Modal: conceder Premium */}
       {premiumTarget && (
         <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm">
-          <div className="admin-glass w-full sm:max-w-sm p-5 rounded-t-3xl sm:rounded-3xl bg-neutral-950">
+          <div className="admin-glass w-full sm:max-w-sm max-h-[90dvh] overflow-y-auto p-5 pb-safe rounded-t-3xl sm:rounded-3xl bg-neutral-950">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-bold text-white flex items-center gap-2">
                 <Crown size={18} className="text-cyan-300" /> Dar Premium
@@ -256,7 +256,7 @@ export default function AdminUsersScreen() {
       {/* Modal: suspender */}
       {suspendTarget && (
         <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm">
-          <div className="admin-glass w-full sm:max-w-sm p-5 rounded-t-3xl sm:rounded-3xl bg-neutral-950">
+          <div className="admin-glass w-full sm:max-w-sm max-h-[90dvh] overflow-y-auto p-5 pb-safe rounded-t-3xl sm:rounded-3xl bg-neutral-950">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-bold text-white flex items-center gap-2">
                 <ShieldOff size={18} className="text-red-400" /> Suspender conta

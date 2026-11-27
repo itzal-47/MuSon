@@ -85,7 +85,7 @@ export default function LibraryScreen() {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-black pb-32 flex flex-col items-center justify-center px-6 text-center">
+      <div className="screen-height bg-black pb-40 flex flex-col items-center justify-center px-6 text-center">
         <div className="w-16 h-16 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center mb-4">
           <ListMusic size={26} className="text-neutral-600" />
         </div>
@@ -104,8 +104,8 @@ export default function LibraryScreen() {
   }
 
   return (
-    <div className="min-h-screen bg-black pb-32">
-      <header className="px-6 pt-14 pb-4">
+    <div className="screen-height bg-black pb-40">
+      <header className="px-6 top-safe pb-4">
         <h1 className="text-2xl font-bold text-white mb-5">Biblioteca</h1>
 
         <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -157,7 +157,7 @@ export default function LibraryScreen() {
                     >
                       <div className="w-12 h-12 rounded-lg bg-neutral-800 overflow-hidden shrink-0 flex items-center justify-center">
                         {p.capa_url ? (
-                          <img src={p.capa_url} alt="" className="w-full h-full object-cover" />
+                          <img loading="lazy" decoding="async" src={p.capa_url} alt="" className="w-full h-full object-cover" />
                         ) : (
                           <ListMusic size={18} className="text-neutral-600" />
                         )}
@@ -199,7 +199,7 @@ export default function LibraryScreen() {
                   >
                     <div className="w-12 h-12 rounded-full bg-neutral-800 overflow-hidden shrink-0 flex items-center justify-center">
                       {p.avatar_url ? (
-                        <img src={p.avatar_url} alt="" className="w-full h-full object-cover" />
+                        <img loading="lazy" decoding="async" src={p.avatar_url} alt="" className="w-full h-full object-cover" />
                       ) : (
                         <Music size={16} className="text-neutral-600" />
                       )}
@@ -231,7 +231,7 @@ export default function LibraryScreen() {
 
       {showCreateModal && (
         <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm">
-          <div className="w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl bg-neutral-950 border border-neutral-800 p-5">
+          <div className="w-full sm:max-w-sm max-h-[90dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-neutral-950 border border-neutral-800 p-5 pb-safe">
             <h2 className="text-lg font-bold text-white mb-4">Nova playlist</h2>
             <input
               value={newPlaylistName}

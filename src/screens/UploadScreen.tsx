@@ -131,7 +131,7 @@ export default function UploadScreen() {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-black flex flex-col items-center justify-center px-6">
+      <div className="screen-height bg-black flex flex-col items-center justify-center px-6">
         <div className="w-20 h-20 rounded-full accent-gradient flex items-center justify-center mb-4 glow-accent">
           <Check size={40} className="text-black" />
         </div>
@@ -147,7 +147,7 @@ export default function UploadScreen() {
 
   if (settings && !settings.uploads_ativados) {
     return (
-      <div className="min-h-screen bg-black flex flex-col items-center justify-center px-6 text-center">
+      <div className="screen-height bg-black flex flex-col items-center justify-center px-6 text-center">
         <AlertCircle size={32} className="text-neutral-600 mb-3" />
         <p className="text-white font-medium mb-1">Publicações temporariamente desativadas</p>
         <p className="text-neutral-500 text-sm">A equipa do MuSon desativou novas publicações por agora. Tenta novamente mais tarde.</p>
@@ -156,8 +156,8 @@ export default function UploadScreen() {
   }
 
   return (
-    <div className="min-h-screen bg-black pb-32">
-      <header className="px-6 pt-14 pb-6 flex items-center gap-4">
+    <div className="screen-height bg-black pb-40">
+      <header className="px-6 top-safe pb-6 flex items-center gap-4">
         <button onClick={() => navigate(-1)} className="text-neutral-400 hover:text-white transition-colors">
           <ArrowLeft size={22} />
         </button>
@@ -201,7 +201,7 @@ export default function UploadScreen() {
           >
             <div className="w-16 h-16 rounded-xl bg-neutral-800 overflow-hidden shrink-0">
               {coverPreview ? (
-                <img src={coverPreview} alt="" className="w-full h-full object-cover" />
+                <img loading="lazy" decoding="async" src={coverPreview} alt="" className="w-full h-full object-cover" />
               ) : (
                 <div className="w-full h-full flex items-center justify-center">
                   <ImageIcon size={22} className="text-neutral-600" />

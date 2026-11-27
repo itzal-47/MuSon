@@ -60,7 +60,7 @@ export default function SettingsScreen() {
 
   if (section === 'conta') {
     return (
-      <div className="min-h-screen bg-black pb-32">
+      <div className="screen-height bg-black pb-40">
         <Header title="Conta" onBack={() => setSection(null)} />
         <div className="px-6 space-y-4 max-w-sm mx-auto">
           <button
@@ -103,7 +103,7 @@ export default function SettingsScreen() {
 
   if (section === 'notificacoes') {
     return (
-      <div className="min-h-screen bg-black pb-32">
+      <div className="screen-height bg-black pb-40">
         <Header title="Notificações" onBack={() => setSection(null)} />
         <div className="px-6 space-y-3 max-w-sm mx-auto">
           {Object.entries({
@@ -130,7 +130,7 @@ export default function SettingsScreen() {
 
   if (section === 'dados') {
     return (
-      <div className="min-h-screen bg-black pb-32">
+      <div className="screen-height bg-black pb-40">
         <Header title="Dados e Offline" onBack={() => setSection(null)} />
         <div className="px-6 space-y-4 max-w-sm mx-auto">
           <div className="p-4 rounded-xl bg-neutral-900 border border-neutral-800">
@@ -177,7 +177,7 @@ export default function SettingsScreen() {
 
   if (section === 'aparicao') {
     return (
-      <div className="min-h-screen bg-black pb-32">
+      <div className="screen-height bg-black pb-40">
         <Header title="Aparência" onBack={() => setSection(null)} />
         <div className="px-6 max-w-sm mx-auto">
           <div className="rounded-2xl bg-neutral-900 border border-neutral-800 p-6 text-center">
@@ -192,7 +192,7 @@ export default function SettingsScreen() {
 
   if (section === 'privacidade') {
     return (
-      <div className="min-h-screen bg-black pb-32">
+      <div className="screen-height bg-black pb-40">
         <Header title="Privacidade" onBack={() => setSection(null)} />
         <div className="px-6 space-y-3 max-w-sm mx-auto">
           <div className="rounded-2xl bg-neutral-900 border border-neutral-800 p-4">
@@ -217,8 +217,8 @@ export default function SettingsScreen() {
   }
 
   return (
-    <div className="min-h-screen bg-black pb-32">
-      <header className="px-6 pt-14 pb-6 flex items-center gap-4">
+    <div className="screen-height bg-black pb-40">
+      <header className="px-6 top-safe pb-6 flex items-center gap-4">
         <button onClick={() => navigate(-1)} className="text-neutral-400 hover:text-white transition-colors">
           <ArrowLeft size={22} />
         </button>
@@ -249,7 +249,7 @@ export default function SettingsScreen() {
 
 function Header({ title, onBack }: { title: string; onBack: () => void }) {
   return (
-    <header className="px-6 pt-14 pb-6 flex items-center gap-4">
+    <header className="px-6 top-safe pb-6 flex items-center gap-4">
       <button onClick={onBack} className="text-neutral-400 hover:text-white transition-colors">
         <ArrowLeft size={22} />
       </button>

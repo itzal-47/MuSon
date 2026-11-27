@@ -33,7 +33,7 @@ export default class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-black flex flex-col items-center justify-center px-6 text-center">
+        <div className="screen-height bg-black flex flex-col items-center justify-center px-6 text-center">
           <p className="text-white font-semibold mb-2">Ocorreu um erro inesperado</p>
           <p className="text-neutral-400 text-sm mb-6 max-w-xs">
             Já foi registado. Tenta voltar à página inicial.

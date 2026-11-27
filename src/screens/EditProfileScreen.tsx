@@ -68,8 +68,8 @@ export default function EditProfileScreen() {
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-black pb-32">
-      <header className="px-6 pt-14 pb-6 flex items-center gap-4">
+    <div className="screen-height bg-black pb-40">
+      <header className="px-6 top-safe pb-6 flex items-center gap-4">
         <button onClick={() => navigate(-1)} className="text-neutral-400 hover:text-white transition-colors">
           <ArrowLeft size={22} />
         </button>
@@ -84,7 +84,7 @@ export default function EditProfileScreen() {
             className="relative w-28 h-28 rounded-full bg-neutral-800 border-2 border-neutral-700 overflow-hidden group"
           >
             {avatarUrl ? (
-              <img src={avatarUrl} alt="" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={avatarUrl} alt="" className="w-full h-full object-cover" />
             ) : (
               <div className="w-full h-full flex items-center justify-center">
                 <Camera size={28} className="text-neutral-600" />

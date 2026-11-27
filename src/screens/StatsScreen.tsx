@@ -144,7 +144,7 @@ export default function StatsScreen() {
 
   if (!user || (profile?.tipo_perfil !== 'artista' && profile?.tipo_perfil !== 'produtor')) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center px-6">
+      <div className="screen-height bg-black flex items-center justify-center px-6">
         <p className="text-neutral-400 text-sm text-center">Estatísticas disponíveis apenas para artistas e produtores.</p>
       </div>
     );
@@ -154,8 +154,8 @@ export default function StatsScreen() {
   const maxPlays7d = Math.max(1, ...trackStats.map((s) => s.plays7d));
 
   return (
-    <div className="min-h-screen bg-black pb-32">
-      <header className="px-6 pt-14 pb-6">
+    <div className="screen-height bg-black pb-40">
+      <header className="px-6 top-safe pb-6">
         <div className="flex items-center gap-3 mb-6">
           <button onClick={() => navigate(-1)} className="text-neutral-400 hover:text-white transition-colors">
             <ChevronLeft size={24} />
@@ -288,7 +288,7 @@ export default function StatsScreen() {
                   <div key={s.track.id} className="rounded-2xl bg-neutral-900 border border-neutral-800 p-4">
                     <div className="flex items-center gap-3 mb-3">
                       <div className="w-12 h-12 rounded-lg bg-neutral-800 overflow-hidden shrink-0">
-                        {s.track.capa_url && <img src={s.track.capa_url} alt="" className="w-full h-full object-cover" />}
+                        {s.track.capa_url && <img loading="lazy" decoding="async" src={s.track.capa_url} alt="" className="w-full h-full object-cover" />}
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-white font-medium text-sm truncate">{s.track.titulo}</p>

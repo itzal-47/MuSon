@@ -49,15 +49,15 @@ export default function RequestVerificationScreen() {
 
   if (!user || (profile?.tipo_perfil !== 'artista' && profile?.tipo_perfil !== 'produtor')) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center px-6 text-center">
+      <div className="screen-height bg-black flex items-center justify-center px-6 text-center">
         <p className="text-neutral-400 text-sm">A verificação está disponível apenas para artistas e produtores.</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-black pb-32">
-      <header className="px-6 pt-14 pb-6">
+    <div className="screen-height bg-black pb-40">
+      <header className="px-6 top-safe pb-6">
         <div className="flex items-center gap-3 mb-6">
           <button onClick={() => navigate(-1)} className="text-neutral-400 hover:text-white transition-colors">
             <ChevronLeft size={24} />

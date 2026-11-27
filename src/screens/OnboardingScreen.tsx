@@ -48,7 +48,7 @@ export default function OnboardingScreen() {
   const canNext = step === 0 ? !!tipo : step === 1 ? username.trim().length >= 3 : true;
 
   return (
-    <div className="min-h-screen bg-black flex flex-col px-6 pt-16 pb-8">
+    <div className="screen-height bg-black flex flex-col px-6 pt-[max(4rem,env(safe-area-inset-top))] pb-8 overflow-y-auto">
       <div className="flex items-center gap-2 mb-8">
         <div className="w-10 h-10 rounded-xl bg-amber-600/10 border border-amber-600/30 flex items-center justify-center">
           <Music size={20} className="text-amber-500" />

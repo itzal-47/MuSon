@@ -84,7 +84,7 @@ export default function VerifyCodeScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-black flex flex-col px-6 pt-16 pb-8">
+    <div className="screen-height bg-black flex flex-col px-6 pt-[max(4rem,env(safe-area-inset-top))] pb-8 overflow-y-auto">
       <button
         onClick={() => navigate('/login')}
         className="flex items-center text-neutral-400 hover:text-white transition-colors mb-8"

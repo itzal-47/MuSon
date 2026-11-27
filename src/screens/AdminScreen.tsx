@@ -87,7 +87,7 @@ export default function AdminScreen() {
 
   if (checkingAccess) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="screen-height bg-black flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-amber-600 border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -95,7 +95,7 @@ export default function AdminScreen() {
 
   if (!user || !isAdmin) {
     return (
-      <div className="min-h-screen bg-black flex flex-col items-center justify-center px-6 text-center">
+      <div className="screen-height bg-black flex flex-col items-center justify-center px-6 text-center">
         <Shield size={32} className="text-neutral-700 mb-3" />
         <p className="text-white font-medium mb-1">Acesso restrito</p>
         <p className="text-neutral-500 text-sm">Este painel é apenas para administradores.</p>
@@ -104,8 +104,8 @@ export default function AdminScreen() {
   }
 
   return (
-    <div className="min-h-screen bg-black pb-32">
-      <header className="px-6 pt-14 pb-4">
+    <div className="screen-height bg-black pb-40">
+      <header className="px-6 top-safe pb-4">
         <div className="flex items-center gap-3 mb-6">
           <button onClick={() => navigate(-1)} className="text-neutral-400 hover:text-white transition-colors">
             <ChevronLeft size={24} />
@@ -158,7 +158,7 @@ export default function AdminScreen() {
                   <div className="flex items-center gap-3 mb-3">
                     <div className="w-10 h-10 rounded-full bg-neutral-800 overflow-hidden shrink-0 flex items-center justify-center">
                       {req.profile_avatar_url ? (
-                        <img src={req.profile_avatar_url} alt="" className="w-full h-full object-cover" />
+                        <img loading="lazy" decoding="async" src={req.profile_avatar_url} alt="" className="w-full h-full object-cover" />
                       ) : (
                         <Music size={16} className="text-neutral-600" />
                       )}

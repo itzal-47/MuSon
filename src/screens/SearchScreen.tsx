@@ -63,8 +63,8 @@ export default function SearchScreen() {
   const hasFilters = filtroGenero || filtroProvincia || filtroTipo;
 
   return (
-    <div className="min-h-screen bg-black pb-32">
-      <header className="px-6 pt-14 pb-4">
+    <div className="screen-height bg-black pb-40">
+      <header className="px-6 top-safe pb-4">
         <h1 className="text-2xl font-bold text-white mb-4">Pesquisar</h1>
         <div className="flex gap-2">
           <div className="relative flex-1">
@@ -225,7 +225,7 @@ export default function SearchScreen() {
                     >
                       <div className="w-12 h-12 rounded-full bg-neutral-800 overflow-hidden shrink-0 ring-2 ring-neutral-700">
                         {p.avatar_url ? (
-                          <img src={p.avatar_url} alt="" className="w-full h-full object-cover" />
+                          <img loading="lazy" decoding="async" src={p.avatar_url} alt="" className="w-full h-full object-cover" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center">
                             <Music size={18} className="text-neutral-600" />

@@ -116,7 +116,7 @@ export default function PlayerShell() {
                 >
                   <div className="w-11 h-11 rounded-lg bg-neutral-800 overflow-hidden shrink-0">
                     {currentTrack.capa_url ? (
-                      <img src={currentTrack.capa_url} alt="" className="w-full h-full object-cover" />
+                      <img decoding="async" src={currentTrack.capa_url} alt="" className="w-full h-full object-cover" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
                         <Music size={18} className="text-neutral-600" />
@@ -155,7 +155,7 @@ export default function PlayerShell() {
 
       {/* Full-screen player */}
       {isExpanded && (
-        <div className="fixed inset-0 z-50 bg-black flex flex-col animate-fade-in">
+        <div className="fixed inset-0 z-50 h-[100dvh] bg-black flex flex-col animate-fade-in">
           <div className="absolute inset-0 overflow-hidden">
             {currentTrack.capa_url ? (
               <div
@@ -172,9 +172,9 @@ export default function PlayerShell() {
             <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/80 to-black" />
           </div>
 
-          <div className="relative flex flex-col h-full max-w-md mx-auto w-full px-6">
+          <div className="relative flex flex-col h-full max-w-md mx-auto w-full px-6 overflow-y-auto">
             {/* Header */}
-            <div className="flex items-center justify-between pt-14 pb-4">
+            <div className="flex items-center justify-between top-safe pb-4">
               <button
                 onClick={() => { setShowQueue(false); setShowComments(false); setExpanded(false); }}
                 className="w-10 h-10 rounded-full bg-white/10 backdrop-blur flex items-center justify-center text-white"
@@ -232,7 +232,7 @@ export default function PlayerShell() {
                 <div className="flex-1 flex items-center justify-center py-6">
                   <div className="w-full aspect-square rounded-2xl bg-neutral-900 border border-neutral-800 overflow-hidden shadow-2xl">
                     {currentTrack.capa_url ? (
-                      <img src={currentTrack.capa_url} alt="" className="w-full h-full object-cover" />
+                      <img decoding="async" src={currentTrack.capa_url} alt="" className="w-full h-full object-cover" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
                         <Music size={64} className="text-neutral-700" />
@@ -322,7 +322,7 @@ export default function PlayerShell() {
                 </div>
 
                 {/* Bottom actions */}
-                <div className="flex items-center justify-between pb-10">
+                <div className="flex items-center justify-between pb-[max(2.5rem,env(safe-area-inset-bottom))]">
                   <button
                     onClick={() => setShowReport(true)}
                     className="text-white/60 hover:text-red-400 transition-colors"
@@ -430,7 +430,7 @@ function QueueView({
             <GripVertical size={16} className="text-white/30 shrink-0 cursor-grab" />
             <div className="w-10 h-10 rounded-lg bg-neutral-800 overflow-hidden shrink-0">
               {track.capa_url ? (
-                <img src={track.capa_url} alt="" className="w-full h-full object-cover" />
+                <img loading="lazy" decoding="async" src={track.capa_url} alt="" className="w-full h-full object-cover" />
               ) : (
                 <div className="w-full h-full flex items-center justify-center">
                   <Music size={14} className="text-neutral-600" />
@@ -518,7 +518,7 @@ function CommentsView({
             <div key={c.id} className="flex gap-3">
               <div className="w-9 h-9 rounded-full bg-neutral-800 overflow-hidden shrink-0">
                 {c.author_avatar ? (
-                  <img src={c.author_avatar} alt="" className="w-full h-full object-cover" />
+                  <img loading="lazy" decoding="async" src={c.author_avatar} alt="" className="w-full h-full object-cover" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center">
                     <Music size={14} className="text-neutral-600" />
