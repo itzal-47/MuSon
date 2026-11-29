@@ -4,6 +4,7 @@ import { useAuth } from '@/context/AuthContext';
 import { supabase } from '@/lib/supabase';
 import { uploadTrackAudio, uploadTrackCover } from '@/lib/storageService';
 import { getAudioDuration } from '@/lib/tracks';
+import { mapDatabaseWriteError } from '@/lib/databaseErrors';
 import { usePlatformSettings } from '@/context/PlatformSettingsContext';
 import { validateAudioFile, validateImageFile } from '@/lib/validation';
 import {
@@ -93,9 +94,11 @@ export default function UploadScreen() {
 
       // Upload cover if provided
       let coverUrl: string | null = null;
+      let coverPath: string | null = null;
       if (coverFile) {
         const coverResult = await uploadTrackCover(user.id, coverFile);
         coverUrl = coverResult.url;
+        coverPath = coverResult.path;
       }
 
       // Get duration
@@ -115,15 +118,21 @@ export default function UploadScreen() {
         publicar_em: publicarEm ? new Date(publicarEm).toISOString() : null,
       });
 
-      if (insertError) throw insertError;
+      if (insertError) {
+        // Remove objects uploaded to the current user's path when the database rejects the track.
+        await supabase.storage.from('audio-tracks').remove([audioResult.path]).catch(() => ({ data: null, error: null }));
+        if (coverPath) await supabase.storage.from('track-covers').remove([coverPath]).catch(() => ({ data: null, error: null }));
+        setError(mapDatabaseWriteError(insertError, 'track'));
+        return;
+      }
 
       setSuccess(true);
       setTimeout(() => {
         refreshProfile();
         navigate('/perfil');
       }, 1500);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erro ao publicar a faixa.');
+    } catch {
+      setError('Não foi possível publicar a faixa. Tenta novamente.');
     } finally {
       setLoading(false);
     }

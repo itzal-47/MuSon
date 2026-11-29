@@ -57,13 +57,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [profileLoading, setProfileLoading] = useState(false);
 
   const fetchProfile = useCallback(async (uid: string): Promise<Profile | null> => {
-    const { data, error } = await supabase
+    const [{ data, error }, { data: privateState }] = await Promise.all([
+      supabase
       .from('profiles')
-      .select('*')
+      .select('id, username, display_name, avatar_url, tipo_perfil, provincia, bio, verificado')
       .eq('id', uid)
-      .maybeSingle();
+      .maybeSingle(),
+      supabase.rpc('get_my_profile_private_state'),
+    ]);
     if (error) return null;
-    return data as Profile | null;
+    if (!data) return null;
+    const privateFields = {
+      premium_until: null,
+      suspenso: false,
+      suspenso_motivo: null,
+      suspenso_em: null,
+      ...((privateState || {}) as Partial<Pick<Profile, 'premium_until' | 'suspenso' | 'suspenso_motivo' | 'suspenso_em'>>),
+    };
+    return { ...data, ...privateFields } as Profile;
   }, []);
 
   const refreshProfile = useCallback(async () => {

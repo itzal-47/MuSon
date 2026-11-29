@@ -28,7 +28,7 @@ export default function ProducerProfileScreen() {
     if (!id) return;
     setLoading(true);
     (async () => {
-      const { data: p } = await supabase.from('profiles').select('*').eq('id', id).maybeSingle();
+      const { data: p } = await supabase.from('profiles').select('id, username, display_name, avatar_url, tipo_perfil, provincia, bio, verificado').eq('id', id).maybeSingle();
       setProfile(p as Profile | null);
       const { data: pp } = await supabase.from('producer_profiles').select('*').eq('profile_id', id).maybeSingle();
       setProducerData(pp as ProducerProfile | null);

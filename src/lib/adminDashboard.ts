@@ -13,7 +13,8 @@ export interface DashboardStats {
 }
 
 async function countRows(table: string, filters?: Record<string, string>): Promise<number> {
-  let query = supabase.from(table).select('*', { count: 'exact', head: true });
+  const selectedColumns = table === 'profiles' ? 'id' : '*';
+  let query = supabase.from(table).select(selectedColumns, { count: 'exact', head: true });
   if (filters) {
     for (const [key, value] of Object.entries(filters)) {
       query = query.eq(key, value);
@@ -24,6 +25,10 @@ async function countRows(table: string, filters?: Record<string, string>): Promi
 }
 
 async function countSince(table: string, column: string, isoDate: string): Promise<number> {
+  if (table === 'profiles') {
+    const { data } = await supabase.rpc('get_admin_signup_dates', { p_since: isoDate });
+    return data?.length || 0;
+  }
   const { count } = await supabase
     .from(table)
     .select('*', { count: 'exact', head: true })
@@ -78,14 +83,14 @@ export async function fetchTopGenres(limit = 6): Promise<GenreBreakdownItem[]> {
 export async function fetchSignupTrend(days = 14): Promise<SignupTrendPoint[]> {
   const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
   const sinceIso = since.toISOString();
-  const { data } = await supabase.from('profiles').select('criado_em').gte('criado_em', sinceIso);
+  const { data } = await supabase.rpc('get_admin_signup_dates', { p_since: sinceIso });
 
   const buckets = new Map<string, number>();
   for (let i = 0; i < days; i++) {
     const d = new Date(since.getTime() + i * 24 * 60 * 60 * 1000);
     buckets.set(d.toISOString().slice(0, 10), 0);
   }
-  (data || []).forEach((row) => {
+  (data || []).forEach((row: { criado_em: string }) => {
     const key = (row.criado_em as string).slice(0, 10);
     if (buckets.has(key)) buckets.set(key, (buckets.get(key) || 0) + 1);
   });

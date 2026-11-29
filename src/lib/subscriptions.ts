@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { mapDatabaseWriteError } from './databaseErrors';
 
 export interface SubscriptionPlan {
   id: string;
@@ -62,16 +63,14 @@ export async function deletePlan(id: string): Promise<boolean> {
 }
 
 export async function createPaymentOrder(
-  userId: string,
-  plan: SubscriptionPlan,
-  referencia: string
+  planId: string
 ): Promise<{ ok: boolean; error?: string; orderId?: string }> {
   const { data, error } = await supabase
     .from('payment_orders')
-    .insert({ user_id: userId, plano_id: plan.id, valor_kz: plan.preco_kz, referencia_utilizador: referencia || null })
+    .insert({ plano_id: planId })
     .select('id')
     .single();
-  if (error || !data) return { ok: false, error: error?.message };
+  if (error || !data) return { ok: false, error: error ? mapDatabaseWriteError(error, 'payment') : undefined };
   return { ok: true, orderId: data.id };
 }
 

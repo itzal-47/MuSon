@@ -17,7 +17,7 @@ export interface Profile {
   provincia: Provincia | null;
   bio: string | null;
   verificado: boolean;
-  criado_em: string;
+  criado_em?: string;
   premium_until?: string | null;
   suspenso?: boolean;
   suspenso_motivo?: string | null;

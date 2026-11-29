@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { supabase } from '@/lib/supabase';
 import { uploadImage } from '@/lib/storageService';
-import { PROVINCIAS, TIPOS_PERFIL, type Provincia, type TipoPerfil } from '@/types/database';
+import { PROVINCIAS, type Provincia } from '@/types/database';
 import { ArrowLeft, Camera, AlertCircle, Check } from 'lucide-react';
 
 export default function EditProfileScreen() {
@@ -12,7 +12,6 @@ export default function EditProfileScreen() {
   const [displayName, setDisplayName] = useState(profile?.display_name || '');
   const [username, setUsername] = useState(profile?.username || '');
   const [bio, setBio] = useState(profile?.bio || '');
-  const [tipo, setTipo] = useState<TipoPerfil>(profile?.tipo_perfil || 'ouvinte');
   const [provincia, setProvincia] = useState<Provincia | ''>(profile?.provincia || '');
   const [avatarUrl, setAvatarUrl] = useState(profile?.avatar_url || '');
   const [loading, setLoading] = useState(false);
@@ -44,15 +43,14 @@ export default function EditProfileScreen() {
         username: username.trim().toLowerCase(),
         display_name: displayName.trim(),
         bio: bio.trim(),
-        tipo_perfil: tipo,
         provincia: provincia || null,
         avatar_url: avatarUrl,
       });
       if (upsertError) throw upsertError;
 
-      if (tipo === 'artista') {
+      if (profile?.tipo_perfil === 'artista') {
         await supabase.from('artist_profiles').upsert({ profile_id: user.id });
-      } else if (tipo === 'produtor') {
+      } else if (profile?.tipo_perfil === 'produtor') {
         await supabase.from('producer_profiles').upsert({ profile_id: user.id });
       }
 
@@ -136,25 +134,6 @@ export default function EditProfileScreen() {
               className="w-full px-4 py-3.5 rounded-xl bg-neutral-900 border border-neutral-800 text-white placeholder-neutral-600 focus:border-amber-600 focus:outline-none transition-colors resize-none"
               maxLength={200}
             />
-          </div>
-
-          <div>
-            <label className="text-neutral-400 text-sm mb-1.5 block">Tipo de perfil</label>
-            <div className="grid grid-cols-3 gap-2">
-              {TIPOS_PERFIL.map((t) => (
-                <button
-                  key={t.value}
-                  onClick={() => setTipo(t.value)}
-                  className={`py-3 rounded-xl border text-sm font-medium transition-all ${
-                    tipo === t.value
-                      ? 'border-amber-600 bg-amber-600/10 text-white'
-                      : 'border-neutral-800 bg-neutral-900 text-neutral-400'
-                  }`}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
           </div>
 
           <div>
